@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade Prática – Hardware x Software</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #07111f, #102a44, #0f766e);
+      color: #172033;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #f8fafc;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #164e63, #0f766e);
+      color: white;
+      padding: 36px 32px;
+      position: relative;
+    }
+
+    header::after {
+      content: "</>";
+      position: absolute;
+      right: 32px;
+      top: 28px;
+      font-size: 72px;
+      font-weight: bold;
+      opacity: 0.12;
+    }
+
+    header h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+      max-width: 760px;
+    }
+
+    header p {
+      font-size: 17px;
+      opacity: 0.95;
+      max-width: 780px;
+      line-height: 1.5;
+    }
+
+    main {
+      padding: 28px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: white;
+      border: 1px solid #dbe4ee;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .info-card strong {
+      display: block;
+      color: #0f766e;
+      font-size: 13px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .student-box {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .student-box h2, .section h2 {
+      color: #0f172a;
+      margin-bottom: 14px;
+      font-size: 23px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .section {
+      background: white;
+      border: 1px solid #dbe4ee;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-intro {
+      color: #475569;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .video-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .video-card {
+      background: #ecfeff;
+      border: 1px solid #99f6e4;
+      padding: 18px;
+      border-radius: 16px;
+    }
+
+    .video-card h3 {
+      color: #115e59;
+      margin-bottom: 10px;
+    }
+
+    .video-card p {
+      line-height: 1.5;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .question p {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .option input {
+      width: auto;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .classification-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .item-classify {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .item-classify h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    .item-classify select {
+      cursor: pointer;
+    }
+
+    .table-like {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .table-like th, .table-like td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .table-like th {
+      background: #e0f2fe;
+      color: #0f172a;
+    }
+
+    .actions {
+      position: sticky;
+      bottom: 0;
+      background: rgba(248,250,252,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #cbd5e1;
+      padding: 18px 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #0f766e;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #0f172a;
+      color: white;
+    }
+
+    .btn-light {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .score-box {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .result {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #14532d;
+      line-height: 1.5;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #7c2d12;
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .locked {
+      opacity: .82;
+    }
+
+    .correct {
+      border-color: #22c55e !important;
+      background: #ecfdf5 !important;
+    }
+
+    .incorrect {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+    }
+
+    @media (max-width: 850px) {
+      body { padding: 10px; }
+      header h1 { font-size: 26px; }
+      main { padding: 16px; }
+      .info-grid, .form-grid, .video-box, .two-columns, .classification-grid, .options {
+        grid-template-columns: 1fr;
+      }
+      .actions { position: static; }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .actions, .video-card button, .no-print {
+        display: none !important;
+      }
+      header {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section, .student-box, .info-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="atividade">
+    <header>
+      <h1>Atividade Prática – Hardware x Software</h1>
+      <p>O corpo e o cérebro do computador: entenda como as partes físicas e lógicas trabalham juntas para fazer a tecnologia funcionar.</p>
+    </header>
+
+    <main>
+      <div class="info-grid">
+        <div class="info-card"><strong>Disciplina</strong>Introdução à Computação</div>
+        <div class="info-card"><strong>Série</strong>1ª Série – Desenvolvimento de Sistemas</div>
+        <div class="info-card"><strong>Valor</strong>20 pontos</div>
+        <div class="info-card"><strong>Tempo</strong>30 a 40 minutos</div>
+      </div>
+
+      <div class="student-box">
+        <h2>Identificação do estudante</h2>
+        <div class="form-grid">
+          <div>
+            <label for="nome">Nome completo</label>
+            <input id="nome" type="text" placeholder="Digite seu nome completo" />
+          </div>
+          <div>
+            <label for="turma">Turma</label>
+            <input id="turma" type="text" placeholder="Ex.: 1ª Série" />
+          </div>
+          <div>
+            <label for="escola">Escola</label>
+            <input id="escola" type="text" placeholder="Nome da escola" />
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2>Etapa 1 – Assista aos vídeos</h2>
+        <p class="section-intro">Assista aos vídeos indicados pelo professor mediador. Depois, realize as etapas da atividade com atenção.</p>
+        <div class="video-box">
+          <div class="video-card">
+            <h3>Vídeo 1 – O que é Hardware?</h3>
+            <p>Observe quais componentes físicos são citados e como eles influenciam o desempenho do computador.</p>
+            <label><input type="checkbox" id="videoHardware"> Confirmo que assisti ao vídeo sobre hardware.</label>
+          </div>
+          <div class="video-card">
+            <h3>Vídeo 2 – O que é Software?</h3>
+            <p>Observe a diferença entre sistema operacional, aplicativo e software de programação.</p>
+            <label><input type="checkbox" id="videoSoftware"> Confirmo que assisti ao vídeo sobre software.</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Etapa 2 – Classifique: Hardware ou Software?</h2>
+        <p class="section-intro">Selecione a classificação correta para cada item. Esta etapa vale 10 pontos.</p>
+        <div class="classification-grid" id="classificationGrid"></div>
+      </section>
+
+      <section class="section">
+        <h2>Etapa 3 – Quiz rápido</h2>
+        <p class="section-intro">Marque a alternativa correta. Esta etapa vale 5 pontos.</p>
+        <div id="quiz"></div>
+      </section>
+
+      <section class="section">
+        <h2>Etapa 4 – Respostas reflexivas</h2>
+        <p class="section-intro">Responda com suas palavras. Esta etapa vale 5 pontos e será conferida pelo professor.</p>
+
+        <div class="question">
+          <p>1) Explique a diferença entre hardware e software.</p>
+          <textarea id="r1" placeholder="Escreva sua resposta aqui..."></textarea>
+        </div>
+
+        <div class="question">
+          <p>2) O que aconteceria se um computador tivesse apenas hardware, mas nenhum software instalado?</p>
+          <textarea id="r2" placeholder="Escreva sua resposta aqui..."></textarea>
+        </div>
+
+        <div class="question">
+          <p>3) Cite 3 exemplos de hardware e 3 exemplos de software que você utiliza ou conhece.</p>
+          <table class="table-like">
+            <thead>
+              <tr>
+                <th>Hardware</th>
+                <th>Software</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><input id="hw1" placeholder="Ex.: teclado"></td><td><input id="sw1" placeholder="Ex.: Windows"></td></tr>
+              <tr><td><input id="hw2" placeholder="Ex.: memória RAM"></td><td><input id="sw2" placeholder="Ex.: Google Chrome"></td></tr>
+              <tr><td><input id="hw3" placeholder="Ex.: monitor"></td><td><input id="sw3" placeholder="Ex.: WhatsApp"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="question">
+          <p>4) Desafio final: monte uma configuração simples para um computador de estudos. Quais hardwares e softwares seriam necessários?</p>
+          <textarea id="r4" placeholder="Exemplo: processador, memória, armazenamento, sistema operacional, navegador, editor de texto..."></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Orientação ao professor mediador</h2>
+        <div class="warning">
+          Oriente os estudantes a assistir aos vídeos, preencher a identificação, responder às etapas e clicar em <strong>Finalizar Atividade</strong>. Depois, devem clicar em <strong>Salvar/Imprimir PDF</strong> e enviar o arquivo no Google Classroom.
+        </div>
+        <p class="section-intro"><strong>Observação:</strong> após finalizar, a atividade será bloqueada para evitar alterações nas respostas objetivas.</p>
+        <div class="result" id="resultBox"></div>
+      </section>
+    </main>
+
+    <div class="actions">
+      <div class="score-box" id="scoreBox">Pontuação automática: -- / 15</div>
+      <div class="btn-group">
+        <button class="btn-light" onclick="limparAtividade()">Limpar</button>
+        <button class="btn-primary" onclick="finalizarAtividade()">Finalizar Atividade</button>
+        <button class="btn-secondary" onclick="window.print()">Salvar/Imprimir PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const itensClassificacao = [
+      { item: 'Mouse', resposta: 'Hardware' },
+      { item: 'Windows', resposta: 'Software' },
+      { item: 'Memória RAM', resposta: 'Hardware' },
+      { item: 'Google Chrome', resposta: 'Software' },
+      { item: 'Teclado', resposta: 'Hardware' },
+      { item: 'Android', resposta: 'Software' },
+      { item: 'Monitor', resposta: 'Hardware' },
+      { item: 'Microsoft Word', resposta: 'Software' },
+      { item: 'Placa-mãe', resposta: 'Hardware' },
+      { item: 'Calculadora do celular', resposta: 'Software' }
+    ];
+
+    const perguntasQuiz = [
+      {
+        pergunta: '1) O que é hardware?',
+        opcoes: ['A parte física do computador', 'Um aplicativo de edição', 'Um site da internet', 'Um sistema de senha'],
+        correta: 0
+      },
+      {
+        pergunta: '2) O que é software?',
+        opcoes: ['Um componente que podemos tocar', 'O conjunto de instruções e programas', 'A peça que armazena energia', 'Um cabo de conexão'],
+        correta: 1
+      },
+      {
+        pergunta: '3) Qual alternativa apresenta apenas exemplos de hardware?',
+        opcoes: ['Windows, Android e Word', 'Mouse, teclado e monitor', 'Chrome, Excel e Paint', 'Instagram, YouTube e WhatsApp'],
+        correta: 1
+      },
+      {
+        pergunta: '4) Qual alternativa apresenta apenas exemplos de software?',
+        opcoes: ['Placa-mãe, RAM e processador', 'Teclado, mouse e monitor', 'Android, Word e Google Chrome', 'Gabinete, cabo e impressora'],
+        correta: 2
+      },
+      {
+        pergunta: '5) Por que hardware e software dependem um do outro?',
+        opcoes: ['Porque o software executa sem equipamento', 'Porque o hardware funciona sem instruções', 'Porque o hardware executa as instruções do software', 'Porque são a mesma coisa'],
+        correta: 2
+      }
+    ];
+
+    function criarClassificacao() {
+      const grid = document.getElementById('classificationGrid');
+      itensClassificacao.forEach((obj, index) => {
+        const div = document.createElement('div');
+        div.className = 'item-classify';
+        div.id = `classCard${index}`;
+        div.innerHTML = `
+          <h3>${index + 1}. ${obj.item}</h3>
+          <select id="class${index}">
+            <option value="">Selecione...</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+          </select>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function criarQuiz() {
+      const quiz = document.getElementById('quiz');
+      perguntasQuiz.forEach((q, index) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.id = `quizCard${index}`;
+        let html = `<p>${q.pergunta}</p><div class="options">`;
+        q.opcoes.forEach((opcao, i) => {
+          html += `
+            <label class="option">
+              <input type="radio" name="quiz${index}" value="${i}">
+              ${opcao}
+            </label>
+          `;
+        });
+        html += '</div>';
+        div.innerHTML = html;
+        quiz.appendChild(div);
+      });
+    }
+
+    function calcularPontuacao(mostrarFeedback = false) {
+      let pontos = 0;
+
+      itensClassificacao.forEach((obj, index) => {
+        const select = document.getElementById(`class${index}`);
+        const card = document.getElementById(`classCard${index}`);
+        if (select.value === obj.resposta) {
+          pontos += 1;
+          if (mostrarFeedback) card.classList.add('correct');
+        } else if (mostrarFeedback) {
+          card.classList.add('incorrect');
+        }
+      });
+
+      perguntasQuiz.forEach((q, index) => {
+        const marcada = document.querySelector(`input[name="quiz${index}"]:checked`);
+        const card = document.getElementById(`quizCard${index}`);
+        if (marcada && Number(marcada.value) === q.correta) {
+          pontos += 1;
+          if (mostrarFeedback) card.classList.add('correct');
+        } else if (mostrarFeedback) {
+          card.classList.add('incorrect');
+        }
+      });
+
+      document.getElementById('scoreBox').innerText = `Pontuação automática: ${pontos} / 15`;
+      return pontos;
+    }
+
+    function validarCampos() {
+      const nome = document.getElementById('nome').value.trim();
+      const turma = document.getElementById('turma').value.trim();
+      const escola = document.getElementById('escola').value.trim();
+      if (!nome || !turma || !escola) {
+        alert('Preencha nome, turma e escola antes de finalizar.');
+        return false;
+      }
+      return true;
+    }
+
+    function finalizarAtividade() {
+      if (!validarCampos()) return;
+
+      const pontos = calcularPontuacao(true);
+      const resultBox = document.getElementById('resultBox');
+      const nome = document.getElementById('nome').value.trim();
+      const data = new Date().toLocaleString('pt-BR');
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <strong>Atividade finalizada.</strong><br>
+        Estudante: ${nome}<br>
+        Data de finalização: ${data}<br>
+        Pontuação automática nas questões objetivas: <strong>${pontos} / 15</strong><br><br>
+        As respostas reflexivas serão conferidas pelo professor. Agora clique em <strong>Salvar/Imprimir PDF</strong> e envie no Google Classroom.
+      `;
+
+      const campos = document.querySelectorAll('input, textarea, select');
+      campos.forEach(campo => campo.disabled = true);
+      document.getElementById('atividade').classList.add('locked');
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function limparAtividade() {
+      if (!confirm('Tem certeza que deseja limpar todas as respostas?')) return;
+      location.reload();
+    }
+
+    criarClassificacao();
+    criarQuiz();
+  </script>
+</body>
+</html>
